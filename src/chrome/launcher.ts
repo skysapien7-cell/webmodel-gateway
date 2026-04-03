@@ -210,10 +210,9 @@ export async function launchChrome(opts: LauncherOptions = {}): Promise<ChromeIn
       args.push("--headless=new");
     }
 
-    context = await chromium.launchPersistentContext(chromePath, {
+    context = await chromium.launchPersistentContext(profileDir, {
       executablePath: chromePath,
       args,
-      userDataDir: profileDir,
     });
 
     wsUrl = await getWebSocketUrl(cdpPort, 10000);
